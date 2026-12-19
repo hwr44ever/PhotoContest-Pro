@@ -1,0 +1,2 @@
+@extends('layout')
+@section('content')<section class="section"><h1>Contest results</h1><div class="grid">@forelse($contests as $c)<article class="card"><span class="pill">Published</span><h3>{{$c->title}}</h3><p>{{$c->description}}</p><a class="btn" href="/contests/{{$c->slug}}?sort=rank">View results</a></article>@empty<div class="empty">No official results have been published.</div>@endforelse</div>{{$contests->links()}}</section>@endsection

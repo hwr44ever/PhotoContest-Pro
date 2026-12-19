@@ -1,0 +1,2 @@
+@extends('admin.layout')
+@section('admin')<h2>Participants</h2><form class="inline"><input name="q" value="{{request('q')}}" placeholder="Search email"><button>Search</button></form><div class="panel table-wrap"><table><thead><tr><th>Email</th><th>Verified</th><th>Submissions</th><th>Votes</th></tr></thead>@foreach($people as $p)<tr><td>{{$p->email}}</td><td>{{$p->verified_at??'Unverified'}}</td><td>{{$p->photos_count}}</td><td>{{$p->votes_count}}</td></tr>@endforeach</table>{{$people->links()}}</div>@endsection

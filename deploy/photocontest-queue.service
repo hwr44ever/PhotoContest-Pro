@@ -1,0 +1,15 @@
+[Unit]
+Description=PhotoContest Laravel queue
+After=network.target mysql.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/photocontest
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --tries=3 --timeout=120
+Restart=always
+RestartSec=5
+StopTimeoutSec=150
+
+[Install]
+WantedBy=multi-user.target

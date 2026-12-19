@@ -1,0 +1,4 @@
+@extends('layout')
+@section('content')
+<div class="admin-shell"><aside class="sidebar"><h3>Administration</h3>@foreach(['/admin'=>'Overview','/admin/contests/create'=>'Create contest','/admin/photos'=>'Photo moderation','/admin/photos?status=flagged'=>'Flagged photos','/admin/reports'=>'Reported photos','/admin/votes'=>'Voting','/admin/votes?suspicious=1'=>'Fraud review','/admin/analytics'=>'Analytics','/admin/branding'=>'Branding & settings','/admin/audit'=>'Audit log','/admin/participants'=>'Participants','/admin/health'=>'System health'] as $url=>$label)<a href="{{$url}}">{{$label}}</a>@endforeach @if(auth()->user()->role==='superadmin')<a href="/admin/users">Administrators</a>@endif<form method="post" action="/admin/logout" style="margin-top:14px">@csrf<button class="secondary">Sign out</button></form></aside><section class="admin-main">@yield('admin')</section></div>
+@endsection

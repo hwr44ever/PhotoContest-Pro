@@ -1,0 +1,2 @@
+@extends('layout')
+@section('content')<div class="panel form"><h2>Verify your email</h2><p>One email link gives you access to submissions and voting. No password required.</p><form method="post" action="/verify">@csrf<label>Email address<input type="email" name="email" required autocomplete="email"></label><div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p></p><button>Send verification link</button></form></div>@endsection

@@ -1,0 +1,1 @@
+<?php return ['moderation_url'=>env('MODERATION_URL','http://127.0.0.1:8090'),'moderation_secret'=>env('MODERATION_SECRET'),'upload_mb'=>(int) env('UPLOAD_MAX_MB',10),'retention'=>(int)env('VISITOR_RETENTION_DAYS',90)];

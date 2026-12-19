@@ -1,0 +1,2 @@
+@extends('admin.layout')
+@section('admin')<h2>Audit log</h2><div class="panel table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Administrator ID</th><th>Action</th><th>Details</th></tr></thead>@foreach($logs as $log)<tr><td>{{$log->created_at}}</td><td>{{$log->user_id??'Public/system'}}</td><td>{{$log->action}}</td><td>{{$log->details}}</td></tr>@endforeach</table>{{$logs->links()}}</div>@endsection

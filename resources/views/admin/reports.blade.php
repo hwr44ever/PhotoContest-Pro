@@ -1,0 +1,2 @@
+@extends('admin.layout')
+@section('admin')<h2>Photo reports</h2><div class="panel table-wrap"><table><thead><tr><th>Photo</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>@foreach($reports as $r)<tr><td>{{$r->title}}</td><td>{{$r->reason}}</td><td>{{$r->status}}</td><td>@if($r->status==='open')<form method="post" action="/admin/reports/{{$r->id}}">@csrf<button>Resolve</button></form>@endif</td></tr>@endforeach</table>{{$reports->links()}}</div>@endsection
